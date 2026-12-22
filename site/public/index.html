@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hyperlane · Paul Balaji</title>
+    <meta
+      name="description"
+      content="My work on Hyperlane, from chain integrations to infrastructure and developer tools. Explore public pull requests, reviews and issues by Paul Balaji."
+    />
+    <link rel="canonical" href="https://hyperlane.pbio.xyz/" />
+    <meta property="og:title" content="My work at Hyperlane · Paul Balaji" />
+    <meta
+      property="og:description"
+      content="Explore the code I shipped, pull requests I reviewed and issues I opened across Hyperlane’s public repositories."
+    />
+    <meta property="og:url" content="https://hyperlane.pbio.xyz/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://hyperlane.pbio.xyz/preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="My work at Hyperlane by Paul Balaji alongside a tunnel of blue and turquoise dots."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/orbit.js" defer></script>
+    <script src="/activity.js" defer></script>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="https://pbio.xyz/"
+        ><img alt="" src="/mark.svg" width="34" height="34" /> Paul Balaji</a
+      >
+      <nav>
+        <a href="#work">Highlights</a><a href="#archive">Activity</a
+        ><a href="https://code.pbio.xyz/">Code ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="copy">
+            <h1>My work at<br /><strong>Hyperlane</strong></h1>
+            <p>
+              I work on the infrastructure and tools that let developers send messages and move
+              tokens between blockchains.
+            </p>
+            <a class="profile" href="https://github.com/paulbalaji"
+              ><svg
+                viewBox="0 0 16 16"
+                width="19"
+                height="19"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.72c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.88 3.74-3.67 3.94.29.25.55.74.55 1.49v2.33c0 .22.14.46.55.39A8 8 0 0 0 8 0"
+                /></svg
+              >@paulbalaji ↗</a
+            >
+          </div>
+          <canvas aria-hidden="true"></canvas>
+          <button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+        </div>
+      </section>
+      <div class="wrap">
+        <section id="summary" aria-label="Public contributions">
+          <div class="sectiontop">
+            <h2>Public contributions</h2>
+            <div class="period" id="years" aria-label="Contribution year" role="group"></div>
+          </div>
+          <div class="statistics">
+            <div id="stats" role="group" aria-label="Activity type"></div>
+            <div class="plot">
+              <div id="readout"></div>
+              <div id="chart"></div>
+              <div id="axis"></div>
+            </div>
+          </div>
+          <div class="caption">
+            <span id="fresh" role="status">Loading public activity…</span
+            ><a href="#method">What counts?</a>
+          </div>
+        </section>
+        <section id="work">
+          <h2>Selected work</h2>
+          <div class="features">
+            <a class="feature" href="https://github.com/hyperlane-xyz/hyperlane-monorepo/pull/10021"
+              ><span>10 Nov 2026 <b>↗</b></span>
+              <h3>Keeping the relayer moving</h3>
+              <p>
+                I changed the Rust relayer so one unavailable storage bucket can’t block delivery
+                when enough other validators have signed.
+              </p>
+              <small>hyperlane-monorepo #10021</small></a
+            >
+            <a class="feature" href="https://github.com/hyperlane-xyz/hyperlane-explorer/pull/295"
+              ><span>27 Mar 2026 <b>↗</b></span>
+              <h3>A lighter Explorer</h3>
+              <p>
+                I split delivery checks and debugging tools out of the initial bundle so search and
+                message details can load first.
+              </p>
+              <small>hyperlane-explorer #295</small></a
+            >
+            <a class="feature" href="https://github.com/hyperlane-xyz/hyperlane-monorepo/pull/8158"
+              ><span>23 Mar 2026 <b>↗</b></span>
+              <h3>Starknet in the SDK</h3>
+              <p>
+                I connected Starknet contract readers, signers and Warp Route deployments to the
+                TypeScript SDK and command line.
+              </p>
+              <small>hyperlane-monorepo #8158</small></a
+            >
+            <a class="feature" href="https://github.com/hyperlane-xyz/hyperlane-monorepo/pull/7819"
+              ><span>19 Mar 2026 <b>↗</b></span>
+              <h3>Sending across virtual machines</h3>
+              <p>
+                I extended the warp send command to sign transfers from non-EVM chains and track
+                them through to delivery.
+              </p>
+              <small>hyperlane-monorepo #7819</small></a
+            >
+            <a class="feature" href="https://github.com/hyperlane-xyz/hyperlane-monorepo/pull/7653"
+              ><span>30 Dec 2025 <b>↗</b></span>
+              <h3>A standalone Warp monitor</h3>
+              <p>
+                I packaged the monitor separately so operators could run it without downloading the
+                full monorepo image.
+              </p>
+              <small>hyperlane-monorepo #7653</small></a
+            >
+            <a class="feature" href="https://github.com/hyperlane-xyz/hyperlane-monorepo/pull/3648"
+              ><span>25 Apr 2024 <b>↗</b></span>
+              <h3>Reading deployed contracts</h3>
+              <p>
+                I added CLI commands to inspect hooks and security modules by address and save their
+                settings as JSON or YAML.
+              </p>
+              <small>hyperlane-monorepo #3648</small></a
+            >
+          </div>
+        </section>
+        <section id="archive">
+          <div class="sectiontop">
+            <h2>Activity <span id="total"></span></h2>
+            <a href="#summary">Change period ↑</a>
+          </div>
+          <div class="controls">
+            <label
+              ><span class="visually">Search activity</span
+              ><svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <circle cx="8" cy="8" r="6" />
+                <path d="m13 13 5 5" /></svg
+              ><input
+                type="text"
+                id="query"
+                placeholder="Search title, repo or #number"
+                autocomplete="off"
+            /></label>
+            <div class="repo">
+              <button id="repo" aria-expanded="false" aria-controls="repos">
+                All repositories
+              </button>
+              <div id="repos" hidden></div>
+            </div>
+          </div>
+          <div id="filters"></div>
+          <div id="results" aria-live="polite"></div>
+          <div class="pager">
+            <button id="prev">← Previous</button><span id="page"></span
+            ><button id="next">Next →</button>
+          </div>
+        </section>
+        <section id="method">
+          <h2>What counts?</h2>
+          <p>
+            These are my merged pull requests, other people’s pull requests I reviewed, and issues I
+            opened in
+            <a href="https://github.com/hyperlane-xyz">Hyperlane’s public GitHub repositories ↗</a>.
+            Each reviewed PR counts once, even if I came back several times.
+          </p>
+          <p>
+            Merges use the merge date. Reviewed PRs and issues use the date they were opened. Dates
+            are UTC. Direct commits, comments and private work are outside this view.
+            <a href="https://github.com/paulbalaji/hyperlane.pbio.xyz">View source ↗</a>
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="https://pbio.xyz/">Paul Balaji</a
+      ><a href="https://code.pbio.xyz/">More projects ↗</a>
+    </footer>
+  </body>
+</html>

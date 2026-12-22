@@ -1,0 +1,31 @@
+# My work at Hyperlane
+
+[hyperlane.pbio.xyz](https://hyperlane.pbio.xyz/) is a personal index of Paul Balaji’s public work in the Hyperlane GitHub organisation.
+
+## Coverage
+
+- Merged PRs authored by paulbalaji, grouped by merge date.
+- Other authors’ PRs reviewed by paulbalaji, counted once per PR and grouped by the date the PR opened.
+- Issues opened by paulbalaji, grouped by opening date.
+
+All dates use UTC. Each entry links to its source. The selected highlights link to individual public PRs. The totals exclude direct commits, individual comments and private activity.
+
+## Refresh
+
+GitHub Actions runs the public search at 04:17 UTC daily or on manual dispatch. Queries are restricted to public repositories in hyperlane-xyz. Only the repository slug, item number, title, date and category are published for each record. The job validates page totals, source URLs and uniqueness before replacing the snapshot. Incomplete searches leave the last good data intact.
+
+The page reads the latest published snapshot from this repository and has a local copy from its last deployment. A new data snapshot needs no site deployment.
+
+## Development
+
+Use Node 26. No npm install is needed.
+
+```sh
+node --test scripts/activity.test.mjs
+node site/build.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory site/dist
+```
+
+To refresh the data locally, run `node scripts/activity.mjs`. Local searches are anonymous and take several minutes. To publish frontend changes, rebuild, then run `npx cf@1.1.0 deploy dist` from `site/`.
+
+Manrope and Space Mono are bundled with their SIL Open Font License notices.
