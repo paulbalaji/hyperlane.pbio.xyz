@@ -29,3 +29,5 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory site/dist
 To refresh the data locally, run `node scripts/activity.mjs`. Local searches are anonymous and take several minutes. To publish frontend changes, rebuild, then run `npx cf@1.1.0 deploy dist` from `site/`.
 
 Manrope and Space Mono are bundled with their SIL Open Font License notices.
+
+The Hyperlane symbol and lettering are adapted from [Hyperlane Explorer’s public assets](https://github.com/hyperlane-xyz/hyperlane-explorer/tree/main/public/images) under [Apache 2.0](site/public/hyperlane-license.txt). The lettering is separated from the Explorer lockup and the symbol is recoloured for a dark background. This site is Paul’s personal contribution index.

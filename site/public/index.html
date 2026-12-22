@@ -16,18 +16,20 @@
     />
     <meta property="og:url" content="https://hyperlane.pbio.xyz/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://hyperlane.pbio.xyz/preview.png" />
+    <meta property="og:image" content="https://hyperlane.pbio.xyz/preview.png?v=2" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="My work at Hyperlane by Paul Balaji alongside a tunnel of blue and turquoise dots."
+      content="My work at Hyperlane by Paul Balaji with the Hyperlane mark over a violet grid."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#13091e" />
+    <link rel="license" href="/hyperlane-license.txt" />
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/style.css" />
-    <script src="/orbit.js" defer></script>
+    <script src="/lanes.js" defer></script>
     <script src="/activity.js" defer></script>
   </head>
   <body>
@@ -36,7 +38,7 @@
         ><img alt="" src="/mark.svg" width="34" height="34" /> Paul Balaji</a
       >
       <nav>
-        <a href="#work">Highlights</a><a href="#archive">Activity</a
+        <a href="#summary">Overview</a><a href="#work">Highlights</a><a href="#archive">Activity</a
         ><a href="https://code.pbio.xyz/">Code ↗</a>
       </nav>
     </header>
@@ -44,7 +46,7 @@
       <section class="hero">
         <div class="wrap">
           <div class="copy">
-            <h1>My work at<br /><strong>Hyperlane</strong></h1>
+            <h1><span>My work at</span><img src="/hyperlane.svg" alt="Hyperlane" /></h1>
             <p>
               I work on the infrastructure and tools that let developers send messages and move
               tokens between blockchains.
@@ -63,14 +65,17 @@
               >@paulbalaji ↗</a
             >
           </div>
-          <canvas aria-hidden="true"></canvas>
+          <div class="scene" aria-hidden="true">
+            <canvas></canvas>
+            <div class="symbol"></div>
+          </div>
           <button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
         </div>
       </section>
       <div class="wrap">
         <section id="summary" aria-label="Public contributions">
           <div class="sectiontop">
-            <h2>Public contributions</h2>
+            <h2><span class="index">01</span>Public contributions</h2>
             <div class="period" id="years" aria-label="Contribution year" role="group"></div>
           </div>
           <div class="statistics">
@@ -87,7 +92,7 @@
           </div>
         </section>
         <section id="work">
-          <h2>Selected work</h2>
+          <h2><span class="index">02</span>Selected work</h2>
           <div class="features">
             <a class="feature" href="https://github.com/hyperlane-xyz/hyperlane-monorepo/pull/10021"
               ><span>10 Nov 2026 <b>↗</b></span>
@@ -147,7 +152,7 @@
         </section>
         <section id="archive">
           <div class="sectiontop">
-            <h2>Activity <span id="total"></span></h2>
+            <h2><span class="index">03</span>Activity <span id="total"></span></h2>
             <a href="#summary">Change period ↑</a>
           </div>
           <div class="controls">
