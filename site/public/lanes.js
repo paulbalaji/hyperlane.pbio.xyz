@@ -27,6 +27,7 @@ function draw(now = 0) {
     cy = 220 + y * 60;
   // Parallel lanes of moving binary digits, with a pulse travelling along each lane.
   ctx.font = "11px Space,monospace";
+  ctx.fillStyle = "#f6caff";
   for (let row = 0; row < 17; row++) {
     const v = 24 * row + 28;
     const speed = 32 + ((row * 43) % 76);
@@ -36,7 +37,7 @@ function draw(now = 0) {
       const depth = 1 - Math.min(1, Math.hypot((u - cx) / 350, (v - cy) / 260));
       if (depth <= 0) continue;
       const pulse = Math.max(0, 1 - Math.abs(head - u) / 100);
-      ctx.fillStyle = "rgba(246,202,255," + depth * (0.13 + 0.85 * pulse) + ")";
+      ctx.globalAlpha = depth * (0.13 + 0.85 * pulse);
       ctx.fillText(
         Math.cos(row * 27 + col * 11 + Math.floor(t + (row * col) / 11)) > 0 ? "1" : "0",
         u,
@@ -50,16 +51,19 @@ function draw(now = 0) {
       v = (i * i * 1.38 + i * 13.3) % 440;
     const intensity = Math.sin((Math.PI * u) / 680) ** 2 * Math.sin((Math.PI * v) / 440);
     const size = i % 7 === 0 ? 2 : 1;
-    ctx.fillStyle = "rgba(250,190,255," + intensity * (0.4 + 0.32 * Math.sin(t * 1.5 + i)) + ")";
+    ctx.fillStyle = "#fabeff";
+    ctx.globalAlpha = intensity * (0.4 + 0.32 * Math.sin(t * 1.5 + i));
     ctx.fillRect(u, v, size, size);
     if (i % 8) continue;
     const light = ctx.createLinearGradient(u - 115, 0, u, 0);
     light.addColorStop(0, "#690dff00");
-    light.addColorStop(1, "rgba(228,136,255," + intensity * 0.85 + ")");
+    light.addColorStop(1, "#e488ff");
+    ctx.globalAlpha = intensity * 0.85;
     ctx.fillStyle = light;
     ctx.fillRect(u - 115, v, 115, 1.2);
     ctx.fillRect(u - 1, v - 1, 2, 3);
   }
+  ctx.fillStyle = "#f4c5ff";
   for (const [u, v] of [
     [150, 100],
     [520, 340],
@@ -67,8 +71,7 @@ function draw(now = 0) {
     [570, 148],
     [325, 45],
   ]) {
-    const glow = 0.7 + Math.sin(t * 1.7 + u) * 0.3;
-    ctx.fillStyle = "rgba(244,197,255," + glow + ")";
+    ctx.globalAlpha = 0.7 + Math.sin(t * 1.7 + u) * 0.3;
     ctx.fillRect(u - 6, v, 13, 1);
     ctx.fillRect(u, v - 6, 1, 13);
   }
