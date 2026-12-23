@@ -8,7 +8,7 @@
 - Other authors’ PRs reviewed by paulbalaji, counted once per PR and grouped by the date the PR opened.
 - Issues opened by paulbalaji, grouped by opening date.
 
-All dates use UTC. Each entry links to its source. The selected highlights link to individual public PRs. The totals exclude direct commits, individual comments and private activity.
+All dates use UTC. Each entry links to its source. Selected work is curated in `site/public/index.html`. Each project links to merged public PRs authored by paulbalaji. Grouping the PRs into projects does not affect the totals. The totals exclude direct commits, individual comments and private activity.
 
 ## Refresh
 

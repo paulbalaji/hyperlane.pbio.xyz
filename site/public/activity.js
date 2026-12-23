@@ -1,4 +1,26 @@
 const $ = (id) => document.getElementById(id);
+const expand = $("expand-work");
+const more = $("more-work");
+function showMore(visible) {
+  more.hidden = !visible;
+  expand.setAttribute("aria-expanded", String(visible));
+  expand.textContent = visible
+    ? "Show fewer projects"
+    : "Show " + more.childElementCount + " more projects";
+}
+function revealProject() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && more.contains(target)) {
+    showMore(true);
+    target.scrollIntoView();
+  }
+}
+expand.hidden = false;
+expand.onclick = () => showMore(more.hidden);
+showMore(false);
+revealProject();
+window.addEventListener("hashchange", revealProject);
+
 const categories = { merged: "PRs merged", reviewed: "PRs reviewed", issue: "Issues opened" };
 const badges = { merged: "Merged", reviewed: "Reviewed", issue: "Issue" };
 const fmt = (n) => n.toLocaleString("en-US");
