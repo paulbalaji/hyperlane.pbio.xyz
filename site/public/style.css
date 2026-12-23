@@ -94,7 +94,7 @@ footer,
 }
 header,
 footer {
-  height: 84px;
+  height: clamp(58px, 8svh, 84px);
   font-weight: 700;
   font-size: 14px;
 }
@@ -121,7 +121,7 @@ nav {
   position: relative;
 }
 .copy {
-  padding: clamp(40px, 4.2vw, 66px) 0;
+  padding: clamp(18px, 9svh - 44px, 66px) 0;
   width: 49%;
   position: relative;
   z-index: 1;
@@ -146,7 +146,7 @@ h1 span:before {
 }
 h1 img {
   display: block;
-  width: min(100%, 495px);
+  width: min(100%, clamp(280px, 51svh, 495px));
   margin-top: 12px;
   margin-left: -1%;
 }
@@ -154,7 +154,7 @@ h1 img {
   font-size: clamp(16px, 1.25vw, 18px);
   line-height: 1.55;
   max-width: 465px;
-  margin: 24px 0;
+  margin: clamp(10px, 3.5svh - 13px, 24px) 0;
   font-weight: 500;
   color: #e1d1f2;
   letter-spacing: -0.24px;
@@ -232,16 +232,19 @@ footer a:last-child {
   color: white;
   background: var(--action);
 }
+#summary {
+  padding: clamp(16px, 7svh - 32px, 46px) 0;
+}
 #stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  margin: 22px 0;
+  margin: clamp(10px, 3svh - 10px, 22px) 0;
 }
 #stats button {
   text-align: left;
   border-radius: 4px;
-  padding: 14px 20px;
+  padding: clamp(8px, 1.3svh, 14px) clamp(10px, 1.4vw, 20px);
   background: linear-gradient(115deg, #241134, #1a0d26);
   border: 1px solid var(--line);
 }
@@ -252,7 +255,7 @@ footer a:last-child {
 }
 #stats b {
   display: block;
-  font-size: clamp(30px, 3vw, 44px);
+  font-size: clamp(26px, min(3vw, 4.3svh), 44px);
   font-family: var(--mono);
   font-weight: 400;
   letter-spacing: -0.07em;
@@ -298,7 +301,7 @@ footer a:last-child {
 }
 #chart {
   display: flex;
-  height: 140px;
+  height: clamp(82px, 13svh, 140px);
   gap: clamp(2px, 0.45vw, 8px);
   background: repeating-linear-gradient(to top, #33213f 0 1px, transparent 1px 25%);
   border-bottom: 1px solid var(--line);
@@ -335,7 +338,7 @@ footer a:last-child {
 #axis {
   display: flex;
   text-align: center;
-  margin: 9px 0 25px;
+  margin: 6px 0 clamp(10px, 4svh - 18px, 25px);
   font: 12px var(--mono);
   color: var(--muted);
 }
@@ -708,7 +711,7 @@ canvas {
   height: 100%;
 }
 .symbol {
-  width: 42%;
+  width: min(42%, 32svh);
   position: relative;
   pointer-events: none;
   aspect-ratio: 560/465;
@@ -728,7 +731,7 @@ canvas {
     width: 57%;
   }
   #stats button {
-    padding: 12px;
+    padding: 8px 10px;
   }
   #stats span {
     font-size: 11px;
@@ -739,10 +742,9 @@ canvas {
     width: 90%;
   }
   header {
-    height: 66px;
+    height: clamp(54px, 7svh, 66px);
   }
   nav {
-    gap: 16px;
     font-size: 12px;
     gap: 10px;
   }
@@ -753,13 +755,9 @@ canvas {
     font-size: 16px;
     gap: 8px;
   }
-  .hero .wrap {
-    display: flex;
-    flex-direction: column;
-  }
   .copy {
     width: 100%;
-    padding: 36px 0 0;
+    padding: 24px 0 26px;
   }
   h1 {
     font-size: 14px;
@@ -771,25 +769,48 @@ canvas {
     width: min(97%, 395px);
   }
   .copy p {
-    margin: 18px 0;
     max-width: 96%;
   }
   .scene {
-    position: relative;
-    width: 112%;
-    height: clamp(180px, 57vw, 270px);
-    right: 6%;
+    width: 58%;
+    top: auto;
+    bottom: 0;
+    height: 96px;
+    right: -6%;
+  }
+  .profile {
+    padding: 10px 12px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .symbol {
+    width: min(46%, 92px);
   }
   #motion {
-    bottom: 12px;
+    top: 15px;
+    bottom: auto;
   }
   section[id] {
     padding: 30px 0;
   }
+  #summary {
+    padding: 16px 0;
+  }
+  #summary .sectiontop {
+    gap: 8px;
+  }
+  #stats button {
+    padding: 7px;
+  }
+  #stats span:before {
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+  }
   #stats {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin: 16px 0;
+    margin: 10px 0;
   }
   .period button {
     padding: 7px 9px;
@@ -800,7 +821,7 @@ canvas {
     font-size: 12px;
   }
   #chart {
-    height: 110px;
+    height: clamp(80px, 11svh, 108px);
   }
   #axis {
     font-size: 10px;

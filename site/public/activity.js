@@ -65,6 +65,19 @@ function counts(rows) {
 function scrollToList() {
   $("archive").scrollIntoView({ block: "start" });
 }
+// Keep the monthly bars a single Tab stop even as the history grows.
+$("chart").onkeydown = (event) => {
+  const bar = event.target;
+  const target = {
+    ArrowLeft: bar.previousElementSibling,
+    ArrowRight: bar.nextElementSibling,
+    Home: $("chart").firstElementChild,
+    End: $("chart").lastElementChild,
+  }[event.key];
+  if (!target) return;
+  event.preventDefault();
+  target.focus();
+};
 function chart(data) {
   const start = state.year ? state.year + "-01" : items.at(-1).date.slice(0, 7);
   const lastMonth = snapshot.slice(0, 7);
@@ -112,7 +125,13 @@ function chart(data) {
       state.month === month,
     );
     b.setAttribute("aria-label", readout(month));
-    b.onmouseenter = b.onfocus = () => {
+    b.tabIndex = (state.month ? state.month === month : index === 0) ? 0 : -1;
+    b.onmouseenter = () => {
+      $("readout").textContent = readout(month);
+    };
+    b.onfocus = () => {
+      $("chart").querySelector('[tabindex="0"]').tabIndex = -1;
+      b.tabIndex = 0;
       $("readout").textContent = readout(month);
     };
     b.onmouseleave = b.onblur = reset;
