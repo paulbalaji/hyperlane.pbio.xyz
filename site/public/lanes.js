@@ -1,7 +1,8 @@
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 const motion = document.getElementById("motion");
-let running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let running = !reducedMotion.matches;
 let t = 0,
   dx = 0,
   dy = 0,
@@ -11,7 +12,7 @@ let t = 0,
   frame;
 let visible = true;
 function draw(now = 0) {
-  if (running && visible) frame = requestAnimationFrame(draw);
+  if (running && visible && !document.hidden) frame = requestAnimationFrame(draw);
   if (now && now - last < 32) return;
   if (now && last) t += Math.min(64, now - last) / 1000;
   last = now;
@@ -99,8 +100,35 @@ function playback() {
   cancelAnimationFrame(frame);
   draw();
 }
+document.addEventListener("visibilitychange", () => {
+  cancelAnimationFrame(frame);
+  if (!document.hidden && running && visible) draw();
+});
+reducedMotion.addEventListener("change", () => {
+  if (reducedMotion.matches) {
+    running = false;
+    playback();
+  }
+});
 motion.onclick = () => {
   running = !running;
   playback();
 };
 playback();
+
+// Play once on a visible tab. The unfragmented icon is the static fallback.
+window.addEventListener("load", () => {
+  const icon = document.querySelector('link[rel="icon"]');
+  const base = icon.href;
+  const frames = "abcd";
+  let next = 0;
+  function advance() {
+    if (document.hidden || reducedMotion.matches || next === frames.length) {
+      icon.href = base;
+      return;
+    }
+    icon.href = base + "#" + frames[next++];
+    setTimeout(advance, 180);
+  }
+  if (!document.hidden && !reducedMotion.matches) advance();
+}, { once: true });

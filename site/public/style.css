@@ -98,6 +98,25 @@ footer {
   font-weight: 700;
   font-size: 14px;
 }
+footer.wrap {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 20px;
+}
+.related {
+  display: flex;
+  gap: 0 20px;
+  flex-wrap: wrap;
+}
+.related a {
+  font: 14px var(--mono);
+  color: #cf89ff;
+  padding-block: 12px;
+}
+.related a:hover {
+  text-decoration: underline;
+}
 nav {
   gap: 32px;
 }
@@ -179,8 +198,8 @@ h1 img {
   bottom: 22px;
   right: 0;
   background: #180927ae;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   font-size: 13px;
   font-weight: 800;
   border: 1px solid #8247a7;
